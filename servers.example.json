@@ -1,0 +1,1 @@
+{"servers":[{"address":"203.0.113.10","host":"example.com","id":"vd-1","name":"VD: Singapore 1","network":"ws","path":"/ws","port":443,"protocol":"vless","security":"tls","sni":"example.com","uuid":"11111111-2222-3333-4444-555555555555"}]}

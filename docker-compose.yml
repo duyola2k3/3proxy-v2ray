@@ -1,0 +1,19 @@
+# 1 docker duy nhất: 3proxy (3128/1080) -> V2Ray (đổi IP ra ngoài)
+# + Web đổi server (8080) + Bot Telegram báo lưu lượng 10 phút/lần.
+# Chạy: cp .env.example .env  (điền PROXY_PASSWORD, BOT_TOKEN, CHAT_ID)
+#       docker compose up -d --build
+services:
+  proxy-v2ray:
+    build: .
+    container_name: 3proxy-v2ray
+    restart: unless-stopped
+    ports:
+      - "3128:3128/tcp"
+      - "1080:1080/tcp"
+      - "${WEB_PORT:-8080}:8080/tcp"
+    env_file:
+      - .env
+    environment:
+      WEB_PORT: ${WEB_PORT:-8080}
+    volumes:
+      - ./data:/data
